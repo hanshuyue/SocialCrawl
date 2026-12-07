@@ -1,0 +1,117 @@
+                                                                               
+ Usage: main.py [OPTIONS] COMMAND [ARGS]...                                    
+                                                                               
+ MediaCrawler 命令行入口                                                       
+                                                                               
+┌─ Options ───────────────────────────────────────────────────────────────────┐
+│ --help          Show this message and exit.                                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Basic Configuration ───────────────────────────────────────────────────────┐
+│ --platform                    [xhs|dy|ks|bili|wb|ti  Media platform         │
+│                               eba|zhihu]             selection              │
+│                                                      (xhs=XiaoHongShu |     │
+│                                                      dy=Douyin |            │
+│                                                      ks=Kuaishou |          │
+│                                                      bili=Bilibili |        │
+│                                                      wb=Weibo | tieba=Baidu │
+│                                                      Tieba | zhihu=Zhihu)   │
+│                                                      [default: xhs]         │
+│ --type                        [search|detail|creato  Crawler type           │
+│                               r]                     (search=Search |       │
+│                                                      detail=Detail |        │
+│                                                      creator=Creator)       │
+│                                                      [default: search]      │
+│ --start                       INTEGER                Starting page number   │
+│                                                      [default: 1]           │
+│ --keywords                    TEXT                   Enter keywords,        │
+│                                                      multiple keywords      │
+│                                                      separated by commas    │
+│                                                      [default:              │
+│                                                      编程副业,编程兼职]     │
+│ --specified_id                TEXT                   Post/video ID list in  │
+│                                                      detail mode, multiple  │
+│                                                      IDs separated by       │
+│                                                      commas (supports full  │
+│                                                      URL or ID)             │
+│ --creator_id                  TEXT                   Creator ID list in     │
+│                                                      creator mode, multiple │
+│                                                      IDs separated by       │
+│                                                      commas (supports full  │
+│                                                      URL or ID)             │
+│ --crawler_max_notes_c…        INTEGER                Maximum number of      │
+│                                                      videos/posts to crawl  │
+│                                                      [default: 15]          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Account Configuration ─────────────────────────────────────────────────────┐
+│ --lt             [qrcode|phone|cookie]  Login type (qrcode=QR Code |        │
+│                                         phone=Phone | cookie=Cookie)        │
+│                                         [default: qrcode]                   │
+│ --cookies        TEXT                   Cookie value used for Cookie login  │
+│                                         method                              │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Comment Configuration ─────────────────────────────────────────────────────┐
+│ --get_comment                        TEXT     Whether to crawl first-level  │
+│                                               comments, supports            │
+│                                               yes/true/t/y/1 or             │
+│                                               no/false/f/n/0                │
+│                                               [default: True]               │
+│ --get_sub_comment                    TEXT     Whether to crawl second-level │
+│                                               comments, supports            │
+│                                               yes/true/t/y/1 or             │
+│                                               no/false/f/n/0                │
+│                                               [default: False]              │
+│ --max_comments_count_singlen…        INTEGER  Maximum number of first-level │
+│                                               comments to crawl per         │
+│                                               post/video                    │
+│                                               [default: 10]                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Storage Configuration ─────────────────────────────────────────────────────┐
+│ --get_media               TEXT                     Whether to download      │
+│                                                    media files              │
+│                                                    (cover/video/images of   │
+│                                                    the post), supports      │
+│                                                    yes/true/t/y/1 or        │
+│                                                    no/false/f/n/0           │
+│                                                    (xhs/dy/ks/bili/wb)      │
+│                                                    [default: False]         │
+│ --save_data_option        [csv|db|json|jsonl|sqli  Data save option         │
+│                           te|mongodb|excel|postgr  (csv=CSV file | db=MySQL │
+│                           es]                      database | json=JSON     │
+│                                                    file | jsonl=JSONL file  │
+│                                                    | sqlite=SQLite database │
+│                                                    | mongodb=MongoDB        │
+│                                                    database | excel=Excel   │
+│                                                    file |                   │
+│                                                    postgres=PostgreSQL      │
+│                                                    database)                │
+│                                                    [default: jsonl]         │
+│ --init_db                 [sqlite|mysql|postgres]  Initialize database      │
+│                                                    table structure (sqlite  │
+│                                                    | mysql | postgres)      │
+│ --save_data_path          TEXT                     Data save path, default  │
+│                                                    is empty and will save   │
+│                                                    to data folder           │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Runtime Configuration ─────────────────────────────────────────────────────┐
+│ --headless        TEXT  Whether to enable headless mode (applies to both    │
+│                         Playwright and CDP), supports yes/true/t/y/1 or     │
+│                         no/false/f/n/0                                      │
+│                         [default: False]                                    │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Performance Configuration ─────────────────────────────────────────────────┐
+│ --max_concurrency_num        INTEGER  Maximum number of concurrent crawlers │
+│                                       [default: 1]                          │
+└─────────────────────────────────────────────────────────────────────────────┘
+┌─ Proxy Configuration ───────────────────────────────────────────────────────┐
+│ --enable_ip_proxy               TEXT     Whether to enable IP proxy,        │
+│                                          supports yes/true/t/y/1 or         │
+│                                          no/false/f/n/0                     │
+│                                          [default: False]                   │
+│ --ip_proxy_pool_count           INTEGER  IP proxy pool count [default: 2]   │
+│ --ip_proxy_provider_name        TEXT     IP proxy provider name (kuaidaili  │
+│                                          | wandouhttp | static)             │
+│                                          [default: kuaidaili]               │
+│ --static_proxy_url              TEXT     Static proxy URL, for example      │
+│                                          http://user:password@host:port     │
+└─────────────────────────────────────────────────────────────────────────────┘
+

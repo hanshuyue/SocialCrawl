@@ -1,0 +1,22 @@
+# Python & virtual environments
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+
+# Node & build outputs
+node_modules/
+dist/
+
+# Local secrets & runtime browser sessions
+.env
+.env.local
+.env.*.local
+browser_data/
+data/
+output/
+*.log
+.DS_Store
+Thumbs.db
